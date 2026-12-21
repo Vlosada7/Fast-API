@@ -8,11 +8,10 @@ My work from a FastAPI course, split into modules. Each module lives in its own 
 | ------ | ----- | ------ |
 | [Module 2](module2/) | Environment setup & first API | ✅ Done |
 | [Module 3](module3/) | CRUD API: routes, validation, dependencies & routers | ✅ Done |
-| Module 4 | — | ⏳ Upcoming |
-| Module 5 | — | ⏳ Upcoming |
-| Module 6 | — | ⏳ Upcoming |
-| Module 7 | — | ⏳ Upcoming |
-| Module 8 | — | ⏳ Upcoming |
+| [Module 4](module4/) | CRUD with FastAPI & SQLAlchemy | ⏳ Upcoming |
+| [Module 5](module5/) | CRUD with FastAPI & SQLModel | ⏳ Upcoming |
+| [Module 6](module6/) | Security: authentication & authorization with FastAPI | ⏳ Upcoming |
+| [Module 7](module7/) | Deploying FastAPI to a Linux cloud server with NGINX & PostgreSQL | ⏳ Upcoming |
 
 ## Repository structure
 
@@ -30,6 +29,10 @@ Fast-API/
 │   │   └── user_router.py
 │   ├── requirements.txt
 │   └── README.md
+├── module4/               # CRUD with SQLAlchemy (in progress)
+├── module5/               # CRUD with SQLModel (in progress)
+├── module6/               # Authentication & authorization (in progress)
+├── module7/               # Deploy with NGINX & PostgreSQL (in progress)
 └── README.md
 ```
 
