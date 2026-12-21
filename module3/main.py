@@ -57,9 +57,9 @@ async def get_curso_by_id(
 # Criar um novo curso na memoria
 @app.post('/cursos', status_code=status.HTTP_201_CREATED)
 async def create_curso(curso: Curso, db: Any = Depends(fake_db)):
-    next_id: int = len(cursos) + 1
+    next_id: int = max(cursos, default=0) + 1  # max em vez de len para nao repetir id depois de um delete
     curso.id = next_id
-    cursos.append(curso)
+    cursos[next_id] = curso
     return curso
 
 
@@ -67,9 +67,9 @@ async def create_curso(curso: Curso, db: Any = Depends(fake_db)):
 # Atualizar um curso
 async def update_curso(curso_id: int, curso: Curso, db: Any = Depends(fake_db)):
     if curso_id in cursos:
+        curso.id = curso_id
         cursos[curso_id] = curso
-        del curso.id
-        return cursos[curso_id]
+        return curso
     else:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Curso nao existe")
@@ -82,18 +82,16 @@ async def delete_curso(curso_id: int, db: Any = Depends(fake_db)):  # Apagar um 
         return Response(status_code=status.HTTP_204_NO_CONTENT)
     else:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, details="Curso nao existe")
+            status_code=status.HTTP_404_NOT_FOUND, detail="Curso nao existe")
 
 
 @app.get("/calc")
-async def calc(a: int = Query(default=None, gt=5), b: int = Query(default=None, gt=10), x_geek: str = Header(default=None), c: int | None = None):  # Pra usar query e headers no params
+async def calc(a: int = Query(..., gt=5), b: int = Query(..., gt=10), x_geek: str = Header(default=None), c: int | None = None):  # Pra usar query e headers no params
     soma: int = a + b
     print(f"X-GEEK: {x_geek}")
     if c:
         soma = soma + c
-        return {"resultado:", soma}
-    else:
-        return {"resultado:", soma}
+    return {"resultado": soma}
 
 
 if __name__ == "__main__":

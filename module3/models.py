@@ -17,7 +17,7 @@ class Curso(BaseModel): # Schema
     return value
 
 
-cursos = [
-  Curso(id=1, titulo="Programação para Leigos", aulas = 42, horas = 56),
-  Curso(id=2, titulo="Programação para Leigos v2", aulas = 434, horas = 562)
-] #Aqui para organizaçao
+cursos = {
+  1: Curso(id=1, titulo="Programação para Leigos", aulas = 42, horas = 56),
+  2: Curso(id=2, titulo="Programação para Leigos v2", aulas = 434, horas = 562)
+} #Aqui para organizaçao (dicionario {id: curso} para buscar pelo id)
