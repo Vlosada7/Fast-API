@@ -158,6 +158,13 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+module2/module2-venv/
+module3/module3-venv/
+module4/module4-venv/
+module5/module5-venv/
+module6/module6-venv/
+module7/module7-venv/
+module8/module8-venv/
 
 # Conda environments
 conda-meta/
