@@ -13,6 +13,12 @@ My work from a FastAPI course, split into modules. Each module lives in its own 
 | [Module 6](module6/) | Security: authentication & authorization with FastAPI | ⏳ Upcoming |
 | [Module 7](module7/) | Deploying FastAPI to a Linux cloud server with NGINX & PostgreSQL | ⏳ Upcoming |
 
+**Extra study material**
+
+| Folder | Topic |
+| ------ | ----- |
+| [Hexa](hexa/) | The module3 course CRUD rebuilt with hexagonal architecture (ports & adapters): a reference structure for real projects |
+
 ## Repository structure
 
 ```
@@ -33,10 +39,20 @@ Fast-API/
 ├── module5/               # CRUD with SQLModel (in progress)
 ├── module6/               # Authentication & authorization (in progress)
 ├── module7/               # Deploy with NGINX & PostgreSQL (in progress)
+├── hexa/                  # Extra: hexagonal architecture reference app
+│   ├── main.py
+│   ├── app/
+│   │   ├── domain/        # entities + business rules (pure Python)
+│   │   ├── application/   # ports (interfaces) + services (use cases)
+│   │   ├── adapters/      # inbound (FastAPI) and outbound (persistence)
+│   │   └── config/        # composition root: wires ports to adapters
+│   ├── tests/
+│   ├── requirements.txt
+│   └── README.md
 └── README.md
 ```
 
-Each module has its own virtual environment (`moduleN/moduleN-venv/`), which is ignored by Git.
+Each module has its own virtual environment (`moduleN/moduleN-venv/`, or `hexa/hexa-venv/`), which is ignored by Git.
 
 ## Running a module
 
@@ -107,3 +123,35 @@ An in-memory CRUD API for courses. It covers every way a request carries data (p
 | GET    | `/calc`                       | Sum query params, read `X-Geek` header |
 
 **Stack:** Python 3.10 · FastAPI 0.75.2 · Uvicorn 0.17.6 · Pydantic 1.10 · Gunicorn 27.0
+
+---
+
+## Extra: Hexagonal Architecture
+
+📁 [`hexa/`](hexa/) · 📖 [README](hexa/README.md)
+
+The same course CRUD from module3, reorganized with **hexagonal architecture (ports & adapters)**, as a template to follow when building a real API. Business rules live in a framework-free core. FastAPI and storage are plug-in adapters around it.
+
+**Topics**
+
+- The dependency rule: domain ← application ← adapters, with only the composition root knowing every layer
+- Domain entity as a `dataclass` with its own rules (the module3 title validation moved out of Pydantic)
+- Domain exceptions mapped to HTTP status codes in global `exception_handler`s instead of `try/except` in routes
+- Inbound port (`CursoUseCases`) and outbound port (`CursoRepository`) as `ABC` interfaces
+- Application service depending only on ports (dependency inversion via constructor injection)
+- Pydantic schemas kept in the HTTP adapter as the API contract, with an entity → response mapper
+- Two swappable persistence adapters (in-memory and JSON file), selected with `CURSO_REPOSITORY`
+- Wiring with FastAPI `Depends()` + `@lru_cache`, and `dependency_overrides` for tests
+- Layered tests with pytest: domain and use cases without FastAPI, API through `TestClient`
+
+**Endpoints**
+
+| Method | Path                 | Description      |
+| ------ | -------------------- | ---------------- |
+| GET    | `/cursos`            | List all courses |
+| GET    | `/cursos/{curso_id}` | Get one course   |
+| POST   | `/cursos`            | Create a course  |
+| PUT    | `/cursos/{curso_id}` | Replace a course |
+| DELETE | `/cursos/{curso_id}` | Delete a course  |
+
+**Stack:** Python 3.10 · FastAPI 0.75.2 · Uvicorn 0.17.6 · Pydantic 1.10 · pytest

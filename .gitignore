@@ -164,6 +164,8 @@ module4/module4-venv/
 module5/module5-venv/
 module6/module6-venv/
 module7/module7-venv/
+hexa/hexa-venv/
+hexa/cursos.json
 
 # Conda environments
 conda-meta/
