@@ -7,7 +7,7 @@ My work from a FastAPI course, split into modules. Each module lives in its own 
 | Module | Topic | Status |
 | ------ | ----- | ------ |
 | [Module 2](module2/) | Environment setup & first API | ✅ Done |
-| Module 3 | — | ⏳ Upcoming |
+| [Module 3](module3/) | CRUD API: routes, validation, dependencies & routers | ✅ Done |
 | Module 4 | — | ⏳ Upcoming |
 | Module 5 | — | ⏳ Upcoming |
 | Module 6 | — | ⏳ Upcoming |
@@ -20,6 +20,14 @@ My work from a FastAPI course, split into modules. Each module lives in its own 
 Fast-API/
 ├── module2/
 │   ├── main.py
+│   ├── requirements.txt
+│   └── README.md
+├── module3/
+│   ├── main.py
+│   ├── models.py
+│   ├── routes/
+│   │   ├── curso_router.py
+│   │   └── user_router.py
 │   ├── requirements.txt
 │   └── README.md
 └── README.md
@@ -65,3 +73,34 @@ Sets up an isolated Python environment for FastAPI and builds a first endpoint, 
 | GET    | `/msg` | `{"msg": "first call with FastAPI"}` |
 
 **Stack:** Python 3.10 · FastAPI 0.75.2 · Uvicorn 0.17.6 · Pydantic 1.10
+
+### Module 3 — Building a CRUD API: Routes, Validation, Dependencies & Routers
+
+📁 [`module3/`](module3/) · 📖 [README](module3/README.md)
+
+An in-memory CRUD API for courses. It covers every way a request carries data (path, query, header, body), validation with Pydantic, status codes and errors, dependency injection, docs customization, and splitting routes into files with `APIRouter`.
+
+**Topics**
+
+- Pydantic `BaseModel` schema (`Curso`) with a custom `@validator` (title needs at least 3 words and can't be all lowercase)
+- Typed path params with `Path()` constraints (`gt`, `lt`) and documentation (`title`, `description`)
+- Query params with `Query()`, optional params (`int | None = None`) and headers with `Header()`
+- JSON request bodies validated by a Pydantic model
+- Status codes (`201`, `204`) and `HTTPException` for `404`
+- Dependency injection with `Depends()` (fake DB connection using `try/finally`)
+- Docs customization: app `title`/`version`/`description`, endpoint `summary`/`description`/`response_model`
+- Organizing endpoints with `APIRouter` + `app.include_router(..., tags=[...])`
+
+**Endpoints**
+
+| Method | Path                          | Description                         |
+| ------ | ----------------------------- | ----------------------------------- |
+| GET    | `/cursos`, `/v1/cursos`       | List all courses                    |
+| GET    | `/cursos/{id}`, `/v1/cursos/{id}` | Get one course                  |
+| POST   | `/cursos`, `/v1/cursos`       | Create a course                     |
+| PUT    | `/cursos/{id}`, `/v1/cursos/{id}` | Replace a course                |
+| DELETE | `/cursos/{id}`, `/v1/cursos/{id}` | Delete a course                 |
+| GET    | `/usuarios`                   | Example users router                |
+| GET    | `/calc`                       | Sum query params, read `X-Geek` header |
+
+**Stack:** Python 3.10 · FastAPI 0.75.2 · Uvicorn 0.17.6 · Pydantic 1.10 · Gunicorn 27.0
